@@ -1,0 +1,523 @@
+.homePage {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      circle at 76% 18%,
+      rgba(116, 91, 67, 0.17),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 15% 48%,
+      rgba(93, 75, 62, 0.13),
+      transparent 32%
+    ),
+    #11100f;
+  color: #eee8df;
+  font-family: "Josefin Sans", sans-serif;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.glowOne,
+.glowTwo {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  animation: breathe 11s ease-in-out infinite alternate;
+}
+
+.glowOne {
+  width: 35rem;
+  height: 35rem;
+  top: -18rem;
+  right: -10rem;
+  background: rgba(184, 149, 112, 0.08);
+}
+
+.glowTwo {
+  width: 30rem;
+  height: 30rem;
+  bottom: -18rem;
+  left: 8%;
+  background: rgba(155, 124, 96, 0.06);
+  animation-delay: -4s;
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.backgroundWord {
+  position: absolute;
+  top: 16rem;
+  right: -5vw;
+  z-index: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(15rem, 30vw, 34rem);
+  line-height: 0.65;
+  letter-spacing: -0.08em;
+  color: rgba(255, 255, 255, 0.018);
+  user-select: none;
+  pointer-events: none;
+  transform: rotate(-7deg);
+}
+
+.navbar {
+  position: relative;
+  z-index: 10;
+  width: calc(100% - 6rem);
+  margin: 0 auto;
+  padding: 2rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.09);
+}
+
+.brand {
+  color: #eee8df;
+  text-decoration: none;
+  font-family: "Pencerio", "Cormorant Garamond", serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+}
+
+.brand span {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2.3rem;
+}
+
+.navLinks a {
+  position: relative;
+  color: rgba(238, 232, 223, 0.35);
+  text-decoration: none;
+  font-size: 0.57rem;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  transition: color 0.3s ease;
+}
+
+.navLinks a:hover,
+.navLinks a.active {
+  color: #eee8df;
+}
+
+.navLinks a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.6rem;
+  height: 1px;
+  background: rgba(238, 232, 223, 0.7);
+}
+
+.profileMark {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(238, 232, 223, 0.3);
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.profileMark span:first-child {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(238, 232, 223, 0.6);
+  box-shadow: 0 0 10px rgba(238, 232, 223, 0.3);
+}
+
+.hero {
+  position: relative;
+  z-index: 3;
+  width: min(1200px, calc(100% - 8rem));
+  min-height: 70svh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 0.55fr;
+  align-items: center;
+  gap: 7rem;
+}
+
+.heroCopy {
+  animation: revealLeft 1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.eyebrow {
+  margin: 0 0 1.7rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(238, 232, 223, 0.38);
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(5rem, 7.5vw, 8rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: #eee8df;
+}
+
+.hero h1 em {
+  color: rgba(238, 232, 223, 0.58);
+  font-style: italic;
+}
+
+.description {
+  margin: 2.5rem 0 2.5rem;
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: rgba(238, 232, 223, 0.4);
+}
+
+.beginButton {
+  position: relative;
+  width: 240px;
+  padding: 1.15rem 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(238, 232, 223, 0.28);
+  background: rgba(238, 232, 223, 0.96);
+  color: #11100f;
+  text-decoration: none;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s ease;
+}
+
+.beginButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #11100f;
+  transform: translateY(100%);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.beginButton span {
+  position: relative;
+  z-index: 1;
+}
+
+.beginButton:hover {
+  color: #eee8df;
+  transform: translateY(-3px);
+}
+
+.beginButton:hover::before {
+  transform: translateY(0);
+}
+
+.buttonArrow {
+  font-size: 1rem;
+  transition: transform 0.4s ease;
+}
+
+.beginButton:hover .buttonArrow {
+  transform: translate(4px, -4px);
+}
+
+.heroAside {
+  align-self: center;
+  padding-left: 3rem;
+  border-left: 1px solid rgba(238, 232, 223, 0.12);
+  animation: revealRight 1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.quoteMark {
+  margin-bottom: 1rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 4rem;
+  line-height: 0.5;
+  color: rgba(238, 232, 223, 0.3);
+}
+
+.heroAside p {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: rgba(238, 232, 223, 0.55);
+}
+
+.quoteLine {
+  display: block;
+  width: 35px;
+  height: 1px;
+  margin-top: 2rem;
+  background: rgba(238, 232, 223, 0.3);
+}
+
+.personalSection {
+  position: relative;
+  z-index: 3;
+  width: min(1200px, calc(100% - 8rem));
+  margin: 5rem auto 0;
+  padding-bottom: 8rem;
+}
+
+.sectionHeading {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.12);
+  color: rgba(238, 232, 223, 0.28);
+  font-size: 0.52rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.sectionHeading p {
+  margin: 0;
+}
+
+.personalGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(238, 232, 223, 0.12);
+}
+
+.personalCard {
+  min-height: 270px;
+  padding: 2rem;
+  border-right: 1px solid rgba(238, 232, 223, 0.1);
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+
+.personalCard:last-child {
+  border-right: none;
+}
+
+.personalCard:hover {
+  background: rgba(238, 232, 223, 0.025);
+  transform: translateY(-4px);
+}
+
+.cardNumber {
+  font-size: 0.5rem;
+  color: rgba(238, 232, 223, 0.25);
+}
+
+.cardLabel {
+  margin: 2.5rem 0 0.8rem;
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(238, 232, 223, 0.32);
+}
+
+.personalCard h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.3rem;
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(238, 232, 223, 0.75);
+}
+
+.cardDescription {
+  max-width: 240px;
+  margin: 1rem 0 0;
+  font-size: 0.62rem;
+  line-height: 1.7;
+  color: rgba(238, 232, 223, 0.3);
+}
+
+.workspace {
+  position: relative;
+  z-index: 3;
+  width: min(1200px, calc(100% - 8rem));
+  margin: 0 auto;
+  padding: 2rem 0 8rem;
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 6rem;
+}
+
+.workspaceIntro h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(4rem, 5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+}
+
+.workspaceIntro h2 em {
+  color: rgba(238, 232, 223, 0.5);
+}
+
+.workspaceCards {
+  display: flex;
+  flex-direction: column;
+}
+
+.workspaceCard {
+  min-height: 145px;
+  padding: 1.7rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(238, 232, 223, 0.12);
+  color: #eee8df;
+  text-decoration: none;
+  transition:
+    padding 0.4s ease,
+    background 0.4s ease;
+}
+
+.workspaceCard:last-child {
+  border-bottom: 1px solid rgba(238, 232, 223, 0.12);
+}
+
+.workspaceCard:hover {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  background: rgba(238, 232, 223, 0.025);
+}
+
+.workspaceCard span:first-child {
+  font-size: 0.48rem;
+  letter-spacing: 0.18em;
+  color: rgba(238, 232, 223, 0.28);
+}
+
+.workspaceCard h3 {
+  margin: 0.65rem 0 0.35rem;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.workspaceCard p {
+  margin: 0;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  color: rgba(238, 232, 223, 0.3);
+}
+
+.cardArrow {
+  font-size: 1.2rem !important;
+  color: rgba(238, 232, 223, 0.55) !important;
+  transition: transform 0.3s ease;
+}
+
+.workspaceCard:hover .cardArrow {
+  transform: translate(5px, -5px);
+}
+
+.footer {
+  position: relative;
+  z-index: 5;
+  width: calc(100% - 6rem);
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(238, 232, 223, 0.08);
+  display: flex;
+  justify-content: space-between;
+  color: rgba(238, 232, 223, 0.18);
+  font-size: 0.46rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+@keyframes revealLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes revealRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1000px) {
+  .navLinks {
+    gap: 1.2rem;
+  }
+
+  .hero {
+    gap: 4rem;
+  }
+
+  .heroAside {
+    padding-left: 2rem;
+  }
+
+  .personalGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .personalCard {
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(238, 232, 223, 0.1);
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+}
