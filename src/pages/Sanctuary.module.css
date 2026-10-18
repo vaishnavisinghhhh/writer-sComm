@@ -449,20 +449,21 @@
   background:
     linear-gradient(
       135deg,
-      rgba(30, 39, 40, 0.84),
-      rgba(20, 25, 26, 0.88) 60%,
-      rgba(25, 29, 29, 0.85)
+      rgba(239, 226, 195, 0.76),
+      rgba(219, 211, 179, 0.62) 48%,
+      rgba(232, 219, 185, 0.72)
     );
 
-  border: 1px solid rgba(187, 204, 202, 0.15);
+  border: 1px solid rgba(248, 232, 193, 0.58);
 
   box-shadow:
-    0 40px 120px rgba(0, 0, 0, 0.28),
-    0 8px 32px rgba(0, 0, 0, 0.12),
-    inset 0 1px rgba(255, 255, 255, 0.035);
+    0 35px 90px rgba(3, 13, 15, 0.32),
+    0 12px 30px rgba(3, 13, 15, 0.18),
+    inset 0 0 0 1px rgba(255, 249, 224, 0.24),
+    inset 0 0 45px rgba(112, 85, 47, 0.06);
 
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(7px) saturate(78%);
+  -webkit-backdrop-filter: blur(7px) saturate(78%);
 
   animation: roomReveal 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -476,13 +477,19 @@
   height: 1px;
   pointer-events: none;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(196, 154, 115, 0.38),
-    rgba(186, 207, 207, 0.2),
-    transparent
-  );
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(255, 250, 224, 0.16),
+      transparent 50%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.07),
+      transparent 45%,
+      rgba(100, 85, 53, 0.05)
+    );
+  pointer-events: none;
 }
 
 @keyframes roomReveal {
@@ -1043,4 +1050,813 @@
 .background,
 .bottomShadow {
   pointer-events: none;
+}
+
+
+
+
+/* =========================================================
+   RAIN ROOM — THE LIVING STORYBOOK WORLD
+   Append below the existing Sanctuary.module.css styles.
+   ========================================================= */
+
+.room {
+  --parchment: #e9ddbd;
+  --parchment-light: #f4e9cf;
+  --ink-brown: #403b30;
+  --moss: #78866a;
+  --lantern-gold: #f1cb85;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #142729;
+  color: var(--parchment-light);
+}
+
+.background {
+  z-index: -2;
+  opacity: 0.78;
+}
+
+.ambientFar {
+  transform: translate3d(var(--px-far-x, 0), var(--px-far-y, 0), 0);
+}
+
+.ambientMid {
+  transform: translate3d(var(--px-mid-x, 0), var(--px-mid-y, 0), 0);
+}
+
+.ambientNear {
+  transform: translate3d(var(--px-near-x, 0), var(--px-near-y, 0), 0);
+}
+
+/* The artwork is a real vector landscape, not a collection of
+   floating circles. Its silhouettes create foreground and distance. */
+
+.worldLayer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.worldArtwork {
+  position: absolute;
+  inset: -1.5%;
+  width: 103%;
+  height: 103%;
+  display: block;
+  transform: translate3d(var(--px-far-x, 0), var(--px-far-y, 0), 0);
+  transform-origin: center;
+  animation: landscapeBreath 24s ease-in-out infinite alternate;
+}
+
+.worldMist {
+  position: absolute;
+  inset: 35% 0 0;
+  background:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(155, 171, 139, 0.08) 35%,
+      rgba(20, 39, 35, 0.2) 66%,
+      rgba(10, 23, 24, 0.42) 100%
+    );
+  opacity: 0.9;
+  animation: mistPass 22s ease-in-out infinite alternate;
+}
+
+.worldVignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 18, 19, 0.25), transparent 28%, transparent 72%, rgba(7, 18, 19, 0.25)),
+    linear-gradient(180deg, rgba(7, 18, 26, 0.1), transparent 35%, rgba(5, 16, 17, 0.25));
+}
+
+.cottage {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cottageGlow 7s ease-in-out infinite alternate;
+}
+
+.leftTrees {
+  transform: translate3d(var(--px-near-x, 0), 0, 0);
+}
+
+.rightTrees {
+  transform: translate3d(calc(var(--px-near-x, 0) * -1), 0, 0);
+}
+
+.glowingPlants {
+  animation: plantGlow 6s ease-in-out infinite alternate;
+}
+
+.pondLight {
+  animation: waterShimmer 8s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.mothFairy {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mothWander 12s ease-in-out infinite;
+}
+
+.sleepySpirit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spiritDrift 10s ease-in-out infinite;
+}
+
+.woodlandFriend {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: foxBreath 5s ease-in-out infinite;
+}
+
+.fireflyField {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.firefly {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f5d994;
+  box-shadow:
+    0 0 5px 2px rgba(245, 217, 148, 0.55),
+    0 0 15px 5px rgba(245, 217, 148, 0.15);
+  opacity: 0;
+  animation: fireflyJourney 10s ease-in-out infinite;
+}
+
+.paperMoth {
+  position: absolute;
+  top: 23%;
+  left: 26%;
+  width: 32px;
+  height: 38px;
+  opacity: 0.62;
+  animation: paperMothJourney 17s ease-in-out infinite;
+}
+
+.paperMoth span {
+  position: absolute;
+  top: 3px;
+  width: 17px;
+  height: 25px;
+  border: 1px solid rgba(241, 224, 181, 0.85);
+  background: linear-gradient(145deg, rgba(238, 223, 184, 0.55), rgba(142, 160, 130, 0.08));
+  border-radius: 80% 20% 72% 25%;
+}
+
+.paperMoth span:first-child {
+  left: 0;
+  transform: rotate(-18deg);
+  transform-origin: right bottom;
+  animation: wingLeft 0.8s ease-in-out infinite alternate;
+}
+
+.paperMoth span:nth-child(2) {
+  right: 0;
+  transform: scaleX(-1) rotate(-18deg);
+  transform-origin: left bottom;
+  animation: wingRight 0.8s ease-in-out infinite alternate;
+}
+
+.paperMoth i {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  width: 3px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f4e4b9;
+}
+
+/* Header: readable and quiet, like a label on an old book */
+
+.header {
+  position: relative;
+  z-index: 5;
+  width: min(1240px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 27px 0 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(244, 233, 207, 0.78);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  transition: color 180ms ease;
+}
+
+.back:hover {
+  color: #fff0ce;
+}
+
+.back span {
+  font-size: 1.15rem;
+}
+
+.roomName {
+  position: static;
+  transform: none;
+  text-align: center;
+}
+
+.roomNumber {
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(235, 218, 174, 0.65);
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+}
+
+.roomName h1 {
+  margin: 0;
+  color: #f3e7ca;
+  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.soundButton {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid rgba(235, 218, 174, 0.25);
+  border-radius: 999px;
+  background: rgba(17, 34, 32, 0.58);
+  color: #e9ddbd;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.soundButton:hover,
+.soundButton.soundActive {
+  border-color: rgba(241, 203, 133, 0.6);
+  background: rgba(73, 75, 51, 0.75);
+  color: #fff0c9;
+}
+
+.soundIcon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* The writing surface is treated as a physical sheet on a desk */
+
+.writingRoom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, calc(100% - 120px));
+  height: min(760px, calc(100svh - 155px));
+  min-height: 490px;
+  margin: 18px auto 48px;
+  overflow: hidden;
+  border: 1px solid rgba(248, 232, 193, 0.72);
+  border-radius: 4px;
+  color: var(--ink-brown);
+  background:
+    radial-gradient(ellipse at 6% 7%, rgba(255, 255, 255, 0.35), transparent 30%),
+    radial-gradient(ellipse at 94% 90%, rgba(151, 119, 73, 0.1), transparent 35%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(103, 81, 48, 0.025) 0,
+      rgba(103, 81, 48, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(135deg, #e9ddbd 0%, #f0e5ca 45%, #e2d3ad 100%);
+  box-shadow:
+    0 35px 90px rgba(3, 13, 15, 0.38),
+    0 12px 30px rgba(3, 13, 15, 0.22),
+    inset 0 0 0 5px rgba(255, 249, 224, 0.13),
+    inset 0 0 55px rgba(112, 85, 47, 0.1);
+  animation: deskArrive 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.writingRoom::before {
+  position: absolute;
+  z-index: 0;
+  inset: 12px;
+  border: 1px solid rgba(115, 93, 59, 0.19);
+  content: "";
+  pointer-events: none;
+}
+
+.writingRoom::after {
+  position: absolute;
+  z-index: 0;
+  right: 17px;
+  bottom: 16px;
+  width: 68px;
+  height: 68px;
+  border-right: 1px solid rgba(115, 93, 59, 0.24);
+  border-bottom: 1px solid rgba(115, 93, 59, 0.24);
+  content: "";
+  pointer-events: none;
+}
+
+.deskOrnament {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(123, 104, 65, 0.55);
+  font-size: 0.65rem;
+}
+
+.deskOrnament span:nth-child(2) {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: rgba(123, 104, 65, 0.3);
+}
+
+.writingHeader,
+.titleArea,
+.editor,
+.writingFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.writingHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 40px 46px 20px;
+  border-bottom: 1px solid rgba(112, 91, 59, 0.19);
+}
+
+.privateLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #797653;
+  font-size: 0.59rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.privateDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9a9867;
+  box-shadow: 0 0 0 3px rgba(154, 152, 103, 0.14);
+}
+
+.prompt {
+  max-width: 460px;
+  margin: 12px 0 0;
+  color: #746c59;
+  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.savedLabel {
+  flex: 0 0 auto;
+  padding-top: 2px;
+  color: #858067;
+  font-size: 0.65rem;
+  letter-spacing: 0.025em;
+}
+
+.titleArea {
+  padding: 26px 46px 12px;
+}
+
+.titleArea input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #403b30;
+  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif);
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.titleArea input::placeholder {
+  color: rgba(80, 72, 54, 0.38);
+}
+
+.titleArea input:focus-visible {
+  outline: none;
+}
+
+.titleRule {
+  display: block;
+  width: 62px;
+  height: 1px;
+  margin-top: 16px;
+  background: #a49a73;
+  opacity: 0.8;
+}
+
+/* Keep the Tiptap editor functional, with ink-like text and a warm toolbar */
+
+.editor {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 46px 18px;
+  overflow-y: auto;
+  scrollbar-color: rgba(112, 91, 59, 0.35) transparent;
+  scrollbar-width: thin;
+}
+
+.editor :global(.tiptapWrapper) {
+  width: 100%;
+}
+
+.editor :global(.tiptapToolbar) {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-top: 1px solid rgba(112, 91, 59, 0.12);
+  border-bottom: 1px solid rgba(112, 91, 59, 0.2);
+  background: rgba(233, 221, 189, 0.96);
+  color: #514a39;
+  backdrop-filter: blur(10px);
+}
+
+.editor :global(.tiptapToolbar button) {
+  color: #514a39;
+}
+
+.editor :global(.tiptapToolbar button:hover),
+.editor :global(.tiptapToolbar button:focus-visible) {
+  background: rgba(121, 118, 83, 0.13);
+}
+
+.editor :global(.ProseMirror) {
+  min-height: 280px;
+  padding: 22px 2px 45px;
+  outline: none;
+  color: #4a4538;
+  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif);
+  font-size: 1.18rem;
+  line-height: 1.9;
+  caret-color: #756c4d;
+}
+
+.editor :global(.ProseMirror p) {
+  margin: 0 0 1.15em;
+}
+
+.editor :global(.ProseMirror h1),
+.editor :global(.ProseMirror h2),
+.editor :global(.ProseMirror h3) {
+  color: #39372c;
+  font-family: var(--font-editorial, "Cormorant Garamond", Georgia, serif);
+  font-weight: 500;
+}
+
+.editor :global(.ProseMirror h1) {
+  font-size: 2rem;
+}
+
+.editor :global(.ProseMirror h2) {
+  font-size: 1.55rem;
+}
+
+.editor :global(.ProseMirror a) {
+  color: #6e7660;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editor :global(.ProseMirror blockquote) {
+  margin: 1.5rem 0;
+  padding-left: 1.2rem;
+  border-left: 2px solid rgba(121, 118, 83, 0.55);
+  color: #77705b;
+  font-style: italic;
+}
+
+.editor :global(.ProseMirror ul),
+.editor :global(.ProseMirror ol) {
+  padding-left: 1.5rem;
+}
+
+.editor :global(.ProseMirror hr) {
+  border: 0;
+  border-top: 1px solid rgba(112, 91, 59, 0.25);
+}
+
+.writingFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 46px 18px;
+  border-top: 1px solid rgba(112, 91, 59, 0.18);
+  color: #81775e;
+  font-size: 0.66rem;
+  letter-spacing: 0.035em;
+}
+
+.footerSprig {
+  color: #898a65;
+  font-size: 1.25rem;
+}
+
+.footerMark {
+  color: #8b8268;
+  font-size: 0.53rem;
+  letter-spacing: 0.16em;
+}
+
+.bottomShadow {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(5, 16, 17, 0.22));
+  pointer-events: none;
+}
+
+/* Motion: slow enough to sit behind the writing experience */
+
+@keyframes landscapeBreath {
+  from { scale: 1; }
+  to { scale: 1.025; }
+}
+
+@keyframes mistPass {
+  from { opacity: 0.48; transform: translateX(-1.5%); }
+  to { opacity: 0.86; transform: translateX(1.5%); }
+}
+
+@keyframes cottageGlow {
+  from { opacity: 0.86; }
+  to { opacity: 1; }
+}
+
+@keyframes plantGlow {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+@keyframes waterShimmer {
+  from { opacity: 0.18; }
+  to { opacity: 0.55; }
+}
+
+@keyframes mothWander {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  25% { translate: 13px -12px; rotate: 4deg; }
+  55% { translate: 28px 5px; rotate: -2deg; }
+  78% { translate: 12px 17px; rotate: 3deg; }
+}
+
+@keyframes spiritDrift {
+  0%, 100% { translate: 0 0; rotate: -2deg; }
+  50% { translate: 0 -13px; rotate: 2deg; }
+}
+
+@keyframes foxBreath {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -2px; rotate: 1deg; }
+}
+
+@keyframes fireflyJourney {
+  0%, 100% { opacity: 0.05; transform: translate(0, 0) scale(0.8); }
+  25% { opacity: 0.85; }
+  50% { opacity: 0.3; transform: translate(15px, -17px) scale(1.2); }
+  75% { opacity: 0.7; transform: translate(-8px, -28px) scale(0.9); }
+}
+
+@keyframes paperMothJourney {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  30% { transform: translate(25px, -18px) rotate(6deg); }
+  60% { transform: translate(42px, 8px) rotate(-3deg); }
+}
+
+@keyframes wingLeft {
+  from { transform: rotate(-18deg) scaleY(0.9); }
+  to { transform: rotate(8deg) scaleY(0.75); }
+}
+
+@keyframes wingRight {
+  from { transform: scaleX(-1) rotate(-18deg) scaleY(0.9); }
+  to { transform: scaleX(-1) rotate(8deg) scaleY(0.75); }
+}
+
+@keyframes deskArrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Small screens: retain the landscape while giving the editor room */
+
+@media (max-width: 900px) {
+  .header {
+    width: calc(100% - 40px);
+  }
+
+  .writingRoom {
+    width: calc(100% - 60px);
+    height: min(760px, calc(100svh - 145px));
+    margin-top: 15px;
+  }
+
+  .writingHeader {
+    padding: 34px 30px 18px;
+  }
+
+  .titleArea {
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+
+  .editor {
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+
+  .writingFooter {
+    padding-right: 30px;
+    padding-left: 30px;
+  }
+
+  .paperMoth {
+    left: 14%;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    width: calc(100% - 28px);
+    padding-top: 18px;
+    gap: 12px;
+  }
+
+  .roomName {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+    padding-left: 5px;
+  }
+
+  .roomNumber {
+    display: none;
+  }
+
+  .back {
+    grid-column: 1;
+    grid-row: 2;
+    padding-left: 5px;
+    font-size: 0.7rem;
+  }
+
+  .soundButton {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 10px 12px;
+  }
+
+  .soundButton span:last-child {
+    display: none;
+  }
+
+  .writingRoom {
+    width: calc(100% - 24px);
+    height: calc(100svh - 145px);
+    min-height: 430px;
+    margin: 16px auto 28px;
+  }
+
+  .writingRoom::before {
+    inset: 7px;
+  }
+
+  .deskOrnament {
+    top: 13px;
+    right: 17px;
+  }
+
+  .writingHeader {
+    flex-direction: column;
+    gap: 9px;
+    padding: 31px 23px 15px;
+  }
+
+  .prompt {
+    max-width: 260px;
+    margin-top: 9px;
+    font-size: 1rem;
+  }
+
+  .savedLabel {
+    font-size: 0.61rem;
+  }
+
+  .titleArea {
+    padding: 22px 23px 10px;
+  }
+
+  .titleArea input {
+    font-size: clamp(1.8rem, 8vw, 2.45rem);
+  }
+
+  .editor {
+    padding: 4px 23px 12px;
+  }
+
+  .editor :global(.ProseMirror) {
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+
+  .writingFooter {
+    padding: 12px 23px 15px;
+    gap: 8px;
+  }
+
+  .writingFooter > span:nth-child(2) {
+    font-size: 0.6rem;
+  }
+
+  .footerMark {
+    display: none;
+  }
+
+  .paperMoth {
+    top: 18%;
+    left: 8%;
+    transform: scale(0.8);
+  }
+
+  .woodlandFriend {
+    opacity: 0.65;
+  }
+
+  .cottage {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worldArtwork,
+  .worldMist,
+  .cottage,
+  .glowingPlants,
+  .pondLight,
+  .mothFairy,
+  .sleepySpirit,
+  .woodlandFriend,
+  .firefly,
+  .paperMoth,
+  .paperMoth span,
+  .writingRoom {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -421,11 +421,11 @@ export default function Landing() {
               </p>
 
               <Button
-                to="/sanctuaries"
+                to="/sanctuaries/rain-room"
                 variant="secondary"
                 className={styles.sanctuaryBtn}
               >
-                Explore Sanctuaries
+                Enter Rain Room
               </Button>
             </div>
           </div>
