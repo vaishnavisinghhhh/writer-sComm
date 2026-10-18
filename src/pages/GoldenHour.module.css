@@ -1,0 +1,256 @@
+
+.room {
+  --gold: #d8ae72;
+  --muted-gold: #a98b66;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      rgba(160, 105, 54, 0.16),
+      transparent 48%
+    ),
+    linear-gradient(160deg, #211a15 0%, #171310 48%, #100f0e 100%);
+  color: #e8dfd2;
+  font-family: inherit;
+}
+
+.sunlight {
+  position: absolute;
+  z-index: -2;
+  top: -15%;
+  right: -12%;
+  width: 65%;
+  height: 75%;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 15%,
+    rgba(221, 171, 103, 0.08) 48%,
+    rgba(221, 171, 103, 0.015) 70%,
+    transparent
+  );
+  filter: blur(22px);
+  transform: rotate(-12deg);
+}
+
+.glow {
+  position: absolute;
+  z-index: -2;
+  top: 5%;
+  left: 20%;
+  width: 60%;
+  height: 35%;
+  border-radius: 50%;
+  background: rgba(181, 126, 68, 0.08);
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 6%;
+  border-bottom: 1px solid rgba(216, 174, 114, 0.12);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.back {
+  color: #b9a994;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back:hover {
+  color: var(--gold);
+}
+
+.brand {
+  color: #d8c9b6;
+  letter-spacing: 0.22em;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a99a86;
+  font-size: 9px;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b9a06e;
+  box-shadow: 0 0 8px rgba(216, 174, 114, 0.35);
+}
+
+.content {
+  width: min(760px, 88%);
+  margin: 0 auto;
+  padding: 105px 0 90px;
+}
+
+.eyebrow {
+  color: var(--muted-gold);
+  font-size: 10px;
+  letter-spacing: 0.23em;
+}
+
+.content h1 {
+  margin: 25px 0 20px;
+  color: #f0e3d0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(58px, 9vw, 100px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.content h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.subtitle {
+  max-width: 430px;
+  color: #b8a99a;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 38px 0 45px;
+  color: var(--gold);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 52px;
+  background: rgba(216, 174, 114, 0.3);
+}
+
+.prompt {
+  margin-bottom: 48px;
+  padding: 25px 28px;
+  border-left: 1px solid rgba(216, 174, 114, 0.6);
+  background: rgba(216, 174, 114, 0.035);
+}
+
+.promptLabel,
+.editorLabel {
+  color: var(--muted-gold);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.prompt p {
+  margin: 13px 0 0;
+  color: #dfd0bd;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  line-height: 1.55;
+}
+
+.writingArea {
+  border-top: 1px solid rgba(216, 174, 114, 0.18);
+  border-bottom: 1px solid rgba(216, 174, 114, 0.18);
+  padding: 22px 0;
+}
+
+.editorLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.writingArea :global(.ProseMirror) {
+  min-height: 300px;
+  outline: none;
+  color: #e4d8c8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.9;
+  caret-color: var(--gold);
+}
+
+.writingArea :global(.ProseMirror p) {
+  margin: 0 0 12px;
+}
+
+.writingArea :global(.ProseMirror p.is-editor-empty:first-child::before) {
+  content: "Begin anywhere. A face, a place, a moment in the light...";
+  float: left;
+  height: 0;
+  color: #74685b;
+  pointer-events: none;
+}
+
+.footerNote {
+  margin-top: 28px;
+  color: #8f8070;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 6%;
+  border-top: 1px solid rgba(216, 174, 114, 0.12);
+  color: #827362;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 22px 5%;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .content {
+    padding: 75px 0 65px;
+  }
+
+  .prompt {
+    padding: 20px;
+  }
+
+  .editorLabel {
+    font-size: 8px;
+  }
+
+  .writingArea :global(.ProseMirror) {
+    min-height: 240px;
+  }
+}

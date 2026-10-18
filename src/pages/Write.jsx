@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "./Write.module.css";
+import TiptapEditor from "../features/writing/TiptapEditor";
 
 export default function Write() {
   const navigate = useNavigate();
@@ -53,10 +54,18 @@ export default function Write() {
   const wordCount = useMemo(() => {
     if (!content.trim()) return 0;
 
-    return content.trim().split(/\s+/).length;
-  }, [content]);
+    const plainText = content.replace(/<[^>]*>/g, " ").trim();
 
-  const characterCount = content.length;
+    if (!plainText) return 0;
+
+    return plainText.split(/\s+/).length;
+      }, [content]);
+      
+    const characterCount = useMemo(() => {
+      const plainText = content.replace(/<[^>]*>/g, "");
+
+      return plainText.length;
+        }, [content]);
 
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
@@ -197,12 +206,9 @@ export default function Write() {
 
         <div className={styles.divider} />
 
-        <textarea
-          value={content}
-          onChange={(event) => setContent(event.target.value)}
-          placeholder="Begin somewhere..."
-          className={styles.writingArea}
-          spellCheck="true"
+        <TiptapEditor
+          content={content}
+          onChange={setContent}
         />
 
         <div className={styles.editorBottom}>

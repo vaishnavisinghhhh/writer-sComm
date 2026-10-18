@@ -1,0 +1,924 @@
+.page {
+  min-height: 100vh;
+  padding: 75px clamp(22px, 7vw, 110px) 28px;
+  background: #11100f;
+  color: #eee8df;
+  font-family: var(--font-ui);
+}
+
+.intro {
+  max-width: 720px;
+  margin: 25px 0 75px;
+}
+
+.eyebrow {
+  color: #a69b8e;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+}
+
+.intro h1 {
+  margin: 25px 0 15px;
+  font-family: var(--font-editorial);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.intro h1 > span {
+  color: #c5a38b;
+}
+
+.intro > p {
+  max-width: 440px;
+  color: #a9a29a;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 45px;
+  background: rgba(238, 232, 223, 0.12);
+}
+
+.collection {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+  color: #8d877f;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid rgba(238, 232, 223, 0.11);
+  background: #171615;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(238, 232, 223, 0.3);
+}
+
+.cardScene {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(103, 117, 143, 0.35),
+      transparent 65%
+    ),
+    linear-gradient(180deg, #29303d, #171b21 85%);
+}
+
+.moon {
+  position: absolute;
+  top: 22px;
+  right: 24%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(213, 214, 208, 0.48);
+  filter: blur(2px);
+  box-shadow: 0 0 45px rgba(181, 193, 210, 0.2);
+}
+
+.sceneWindow {
+  position: absolute;
+  inset: 24px 13% 0;
+  overflow: hidden;
+  border: 5px solid rgba(13, 15, 20, 0.8);
+  background: rgba(19, 24, 33, 0.4);
+}
+
+.sceneRain {
+  position: absolute;
+  inset: -100% 0;
+  background: repeating-linear-gradient(
+    105deg,
+    transparent 0 17px,
+    rgba(190, 204, 222, 0.22) 18px,
+    transparent 19px 31px
+  );
+  animation: sceneRain 1.7s linear infinite;
+}
+
+.sceneRain:nth-child(2) {
+  opacity: 0.45;
+  animation-duration: 2.3s;
+  transform: translateX(12px);
+}
+
+.sceneRain:nth-child(3) {
+  opacity: 0.3;
+  animation-duration: 1.3s;
+  transform: translateX(-8px);
+}
+
+@keyframes sceneRain {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -20px 180px;
+  }
+}
+
+.sceneFloor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(8, 9, 12, 0.85)
+  );
+}
+
+.cardNumber,
+.openMark {
+  position: absolute;
+  top: 18px;
+  color: #e5ddd1;
+  font-size: 0.75rem;
+}
+
+.cardNumber {
+  left: 18px;
+  letter-spacing: 0.12em;
+}
+
+.openMark {
+  right: 18px;
+  font-size: 1.1rem;
+}
+
+.cardInfo {
+  padding: 27px;
+}
+
+.atmosphere {
+  color: #a69b8e;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+}
+
+.cardInfo h2 {
+  margin: 15px 0 12px;
+  font-family: var(--font-editorial);
+  font-size: 2.7rem;
+  font-weight: 400;
+}
+
+.cardInfo p {
+  min-height: 58px;
+  color: #a9a29a;
+  font-size: 0.82rem;
+  line-height: 1.85;
+}
+
+.enter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(238, 232, 223, 0.1);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+.enter > span {
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .enter > span {
+  transform: translateX(5px);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 100px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(238, 232, 223, 0.1);
+  color: #77716a;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 45px 20px 24px;
+  }
+
+  .intro {
+    margin-top: 30px;
+    margin-bottom: 50px;
+  }
+
+  .cardScene {
+    height: 210px;
+  }
+
+  .cardInfo {
+    padding: 22px;
+  }
+
+  .footer {
+    margin-top: 65px;
+    font-size: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneRain {
+    animation: none;
+  }
+
+  .card,
+  .enter > span {
+    transition: none;
+  }
+}
+
+/* THE UNSENT — letter scene */
+
+.unsentScene {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(139, 57, 52, 0.32),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #392321, #211817 70%);
+  overflow: hidden;
+}
+
+.letterScene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.letterGlow {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(185, 91, 68, 0.14);
+  filter: blur(45px);
+}
+
+.letterPaper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 145px;
+  height: 178px;
+  padding: 22px 20px;
+  background: linear-gradient(145deg, #e7d4b8, #c9b294);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+  transform: rotate(-5deg);
+  transition: transform 500ms ease;
+}
+
+.card:hover .letterPaper {
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.letterMonogram {
+  margin-bottom: 5px;
+  color: #67352e;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  font-style: italic;
+}
+
+.letterLine,
+.letterLineShort {
+  display: block;
+  height: 1px;
+  background: rgba(88, 53, 42, 0.27);
+}
+
+.letterLineShort {
+  width: 65%;
+}
+
+.letterSeal {
+  position: absolute;
+  right: 17px;
+  bottom: 15px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #773b35;
+  color: #ead7bc;
+  font-size: 16px;
+}
+
+.letterCaption {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  color: rgba(239, 213, 190, 0.7);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterPaper {
+    transition: none;
+  }
+}
+
+
+.goldenScene {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(37, 23, 23, 0.05) 0%,
+      rgba(38, 24, 20, 0.2) 45%,
+      rgba(20, 16, 15, 0.75) 100%
+    ),
+    linear-gradient(
+      160deg,
+      #514044 0%,
+      #b77c64 38%,
+      #e5ad78 65%,
+      #392b30 100%
+    );
+  overflow: hidden;
+}
+
+.goldenSceneContent {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.goldenSun {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #f5d5a0;
+  box-shadow: 0 0 45px 18px rgba(245, 190, 126, 0.25);
+}
+
+.goldenHorizon {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 17%;
+  height: 35%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(91, 54, 48, 0.35),
+    rgba(32, 25, 26, 0.9)
+  );
+}
+
+.goldenReflection {
+  position: absolute;
+  width: 34%;
+  height: 35%;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(248, 206, 151, 0.5),
+    rgba(248, 206, 151, 0)
+  );
+  filter: blur(12px);
+}
+
+.goldenCaption {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 238, 213, 0.85);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+
+
+/* THE OVERGROWN — forest scene */
+
+.overgrownScene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(126, 151, 98, 0.25),
+      transparent 55%
+    ),
+    linear-gradient(
+      160deg,
+      #354333 0%,
+      #202c23 45%,
+      #111812 100%
+    );
+}
+
+.overgrownGlow {
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(164, 185, 118, 0.13);
+  filter: blur(45px);
+}
+
+.overgrownStem {
+  position: absolute;
+  bottom: -15%;
+  width: 2px;
+  height: 90%;
+  border-radius: 50%;
+  background: rgba(163, 181, 126, 0.6);
+  transform-origin: bottom;
+}
+
+.overgrownStem::before,
+.overgrownStem::after {
+  position: absolute;
+  width: 48px;
+  height: 22px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(
+    135deg,
+    rgba(125, 157, 94, 0.85),
+    rgba(53, 87, 57, 0.35)
+  );
+  content: "";
+}
+
+.overgrownStem::before {
+  top: 30%;
+  left: 2px;
+  transform: rotate(-35deg);
+}
+
+.overgrownStem::after {
+  top: 55%;
+  right: 2px;
+  transform: rotate(145deg);
+}
+
+.overgrownStemOne {
+  left: 25%;
+  transform: rotate(-18deg);
+}
+
+.overgrownStemTwo {
+  left: 50%;
+  height: 110%;
+  transform: rotate(8deg);
+}
+
+.overgrownStemThree {
+  right: 20%;
+  height: 85%;
+  transform: rotate(20deg);
+}
+
+.overgrownCaption {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  color: rgba(220, 229, 199, 0.75);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+
+
+
+/* BLUE HOUR — ocean scene */
+
+.blueScene {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 32%,
+      rgba(91, 119, 163, 0.35),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #263650 0%,
+      #17243a 48%,
+      #0b111d 100%
+    );
+}
+
+.blueSceneContent {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.blueMoonGlow {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 130px;
+  height: 130px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(167, 192, 224, 0.15);
+  filter: blur(30px);
+}
+
+.blueMoon {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: 43px;
+  height: 43px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #cbd6e5;
+  box-shadow: 0 0 35px rgba(184, 205, 235, 0.22);
+  opacity: 0.85;
+}
+
+.blueHorizon {
+  position: absolute;
+  top: 49%;
+  left: -10%;
+  width: 120%;
+  height: 1px;
+  background: rgba(183, 202, 228, 0.42);
+  box-shadow: 0 0 16px rgba(141, 171, 214, 0.2);
+}
+
+.blueOcean {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(
+    180deg,
+    #263953 0%,
+    #15253c 40%,
+    #0b111c 100%
+  );
+}
+
+.blueOcean::before,
+.blueOcean::after {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  height: 35px;
+  border-top: 1px solid rgba(174, 197, 226, 0.2);
+  border-radius: 50%;
+  content: "";
+}
+
+.blueOcean::before {
+  top: 18%;
+  transform: rotate(-3deg);
+}
+
+.blueOcean::after {
+  top: 48%;
+  transform: rotate(2deg);
+  opacity: 0.6;
+}
+
+.blueReflection {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 22%;
+  height: 42%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(190, 210, 237, 0.3),
+    rgba(142, 172, 211, 0.08) 55%,
+    transparent
+  );
+  filter: blur(8px);
+}
+
+.blueWave {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 28px;
+  border-top: 1px solid rgba(179, 199, 227, 0.25);
+  border-radius: 50%;
+  animation: blueWaveDrift 8s ease-in-out infinite alternate;
+}
+
+.blueWaveOne {
+  top: 66%;
+  transform: rotate(-2deg);
+}
+
+.blueWaveTwo {
+  top: 79%;
+  opacity: 0.55;
+  animation-duration: 11s;
+  animation-delay: -3s;
+  transform: rotate(2deg);
+}
+
+.blueCaption {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(215, 226, 243, 0.8);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+@keyframes blueWaveDrift {
+  from {
+    margin-left: -2%;
+  }
+
+  to {
+    margin-left: 2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blueWave {
+    animation: none;
+  }
+}
+
+
+
+
+
+
+/* SOMEWHERE ELSE — sanctuary 06 */
+
+.somewhereSceneContent {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 70% 28%,
+      rgba(197, 167, 229, 0.25),
+      transparent 42%
+    ),
+    linear-gradient(165deg, #332940 0%, #211b2d 58%, #171520 100%);
+}
+
+.somewhereGlow {
+  position: absolute;
+  top: 5%;
+  right: 12%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(194, 164, 231, 0.15);
+  filter: blur(32px);
+  animation: somewhereGlowDrift 8s ease-in-out infinite alternate;
+}
+
+.somewhereMoon {
+  position: absolute;
+  top: 20%;
+  right: 22%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eee3ff, #b7a0d4);
+  box-shadow: 0 0 35px rgba(211, 184, 243, 0.3);
+  opacity: 0.9;
+}
+
+.somewhereStarOne,
+.somewhereStarTwo,
+.somewhereStarThree,
+.somewhereStarFour {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f0e6ff;
+  box-shadow: 0 0 8px rgba(228, 209, 255, 0.8);
+  animation: somewhereTwinkle 3s ease-in-out infinite alternate;
+}
+
+.somewhereStarOne {
+  top: 17%;
+  left: 21%;
+}
+
+.somewhereStarTwo {
+  top: 32%;
+  left: 65%;
+  animation-delay: 1s;
+}
+
+.somewhereStarThree {
+  top: 15%;
+  right: 12%;
+  animation-delay: 1.5s;
+}
+
+.somewhereStarFour {
+  top: 43%;
+  left: 40%;
+  animation-delay: 0.5s;
+}
+
+.somewhereMistOne,
+.somewhereMistTwo {
+  position: absolute;
+  width: 85%;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(188, 163, 219, 0.1);
+  filter: blur(22px);
+}
+
+.somewhereMistOne {
+  top: 49%;
+  left: -20%;
+  animation: somewhereMistDrift 15s ease-in-out infinite alternate;
+}
+
+.somewhereMistTwo {
+  top: 63%;
+  right: -25%;
+  background: rgba(132, 119, 174, 0.13);
+  animation: somewhereMistDrift 19s ease-in-out infinite alternate-reverse;
+}
+
+.somewhereIslandBack,
+.somewhereIslandFront {
+  position: absolute;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #85719d, #493b5c 75%, #30263d);
+  opacity: 0.65;
+}
+
+.somewhereIslandBack {
+  top: 49%;
+  right: -5%;
+  width: 115px;
+  transform: rotate(7deg) scale(0.8);
+  animation: somewhereIslandFloat 9s ease-in-out infinite;
+}
+
+.somewhereIslandFront {
+  top: 60%;
+  left: -8%;
+  width: 145px;
+  opacity: 0.5;
+  transform: rotate(-7deg);
+  animation: somewhereIslandFloat 12s ease-in-out infinite reverse;
+}
+
+.somewhereIslandBack span,
+.somewhereIslandFront span {
+  position: absolute;
+  bottom: 25px;
+  width: 2px;
+  height: 15px;
+  background: #30263d;
+  transform-origin: bottom;
+}
+
+.somewhereIslandBack span:nth-child(1),
+.somewhereIslandFront span:nth-child(1) {
+  left: 30%;
+  transform: rotate(-12deg);
+}
+
+.somewhereIslandBack span:nth-child(2),
+.somewhereIslandFront span:nth-child(2) {
+  left: 49%;
+  height: 21px;
+}
+
+.somewhereIslandBack span:nth-child(3),
+.somewhereIslandFront span:nth-child(3) {
+  left: 65%;
+  height: 12px;
+  transform: rotate(12deg);
+}
+
+.somewhereCaption {
+  position: absolute;
+  right: 12px;
+  bottom: 15px;
+  left: 12px;
+  margin: 0;
+  color: rgba(231, 215, 246, 0.78);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+@keyframes somewhereGlowDrift {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes somewhereTwinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes somewhereMistDrift {
+  from {
+    translate: -8px 0;
+  }
+  to {
+    translate: 18px -5px;
+  }
+}
+
+@keyframes somewhereIslandFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .somewhereGlow,
+  .somewhereStarOne,
+  .somewhereStarTwo,
+  .somewhereStarThree,
+  .somewhereStarFour,
+  .somewhereMistOne,
+  .somewhereMistTwo,
+  .somewhereIslandBack,
+  .somewhereIslandFront {
+    animation: none;
+  }
+}

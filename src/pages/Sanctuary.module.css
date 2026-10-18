@@ -1,0 +1,1046 @@
+
+/* =========================================
+   RAIN ROOM — AFTER HOURS
+   Cinematic / Editorial / Atmospheric
+========================================= */
+
+.room {
+  --px-far-x: 0px;
+  --px-far-y: 0px;
+  --px-mid-x: 0px;
+  --px-mid-y: 0px;
+  --px-near-x: 0px;
+  --px-near-y: 0px;
+
+  --ink: #101314;
+  --slate: #222c30;
+  --silver: #b7c1c2;
+  --muted: #7e8b8d;
+  --amber: #c39a73;
+  --line: rgba(194, 207, 205, 0.13);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 0 0 30px;
+  overflow: hidden;
+
+  color: #e7e8e3;
+  background: var(--ink);
+  font-family: var(--font-ui);
+}
+
+/* =========================================
+   ATMOSPHERE
+========================================= */
+
+.background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 74% 27%,
+      rgba(104, 133, 143, 0.16),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 78% 68%,
+      rgba(176, 119, 76, 0.095),
+      transparent 25%
+    ),
+    radial-gradient(
+      ellipse at 20% 78%,
+      rgba(48, 72, 77, 0.18),
+      transparent 36%
+    ),
+    linear-gradient(
+      135deg,
+      #171d1e 0%,
+      #101415 44%,
+      #171b1c 100%
+    );
+}
+
+.ambientFar,
+.ambientMid,
+.ambientNear,
+.wallShadow {
+  position: absolute;
+  inset: -8%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ambientFar {
+  opacity: 0.9;
+  transform: translate3d(var(--px-far-x), var(--px-far-y), 0);
+
+  background:
+    radial-gradient(
+      ellipse at 76% 25%,
+      rgba(166, 186, 190, 0.15),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 82% 68%,
+      rgba(196, 139, 92, 0.13),
+      transparent 22%
+    ),
+    radial-gradient(
+      ellipse at 15% 40%,
+      rgba(57, 78, 83, 0.13),
+      transparent 38%
+    );
+}
+
+.ambientMid {
+  opacity: 0.75;
+  transform: translate3d(var(--px-mid-x), var(--px-mid-y), 0);
+
+  background:
+    radial-gradient(
+      ellipse at 69% 42%,
+      rgba(121, 150, 156, 0.09),
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 25% 80%,
+      rgba(92, 117, 118, 0.07),
+      transparent 30%
+    );
+
+  animation: breatheMid 18s ease-in-out infinite alternate;
+}
+
+.ambientNear {
+  transform: translate3d(var(--px-near-x), var(--px-near-y), 0);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.34),
+      transparent 36%,
+      transparent 68%,
+      rgba(0, 0, 0, 0.17)
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(0, 0, 0, 0.52),
+      transparent 65%
+    );
+}
+
+.wallShadow {
+  inset: 0;
+  opacity: 0.75;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.12),
+      transparent 20%,
+      transparent 78%,
+      rgba(0, 0, 0, 0.35)
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18),
+      transparent 18%,
+      transparent 82%,
+      rgba(0, 0, 0, 0.2)
+    );
+}
+
+@keyframes breatheMid {
+  from {
+    opacity: 0.52;
+    transform:
+      translate3d(var(--px-mid-x), var(--px-mid-y), 0)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 0.95;
+    transform:
+      translate3d(var(--px-mid-x), var(--px-mid-y), 0)
+      scale(1.045);
+  }
+}
+
+/* =========================================
+   RAIN ON GLASS
+========================================= */
+
+.rainGlass {
+  position: absolute;
+  top: 0;
+  right: 5%;
+  width: 37%;
+  height: 100%;
+  overflow: hidden;
+
+  opacity: 0.36;
+
+  transform: translate3d(var(--px-far-x), var(--px-far-y), 0);
+
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 12%,
+    #000 78%,
+    transparent
+  );
+}
+
+.rainGlass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(184, 204, 205, 0.045),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(192, 210, 211, 0.055),
+      transparent 65%
+    );
+
+  pointer-events: none;
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.raindrop {
+  position: absolute;
+  top: -90px;
+  width: 1px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(194, 213, 216, 0.8) 45%,
+    rgba(194, 213, 216, 0.12),
+    transparent
+  );
+
+  animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+  from {
+    transform: translate3d(0, -100px, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  80% {
+    opacity: 0.48;
+  }
+
+  to {
+    transform: translate3d(-12px, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   FILM GRAIN
+========================================= */
+
+.grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.045;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  background-size: 180px 180px;
+
+  transform: translate3d(var(--px-near-x), var(--px-near-y), 0);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      transparent 25%,
+      rgba(0, 0, 0, 0.15) 65%,
+      rgba(0, 0, 0, 0.52) 115%
+    );
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  position: relative;
+  z-index: 5;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+
+  width: min(1500px, calc(100% - 100px));
+  margin: 0 auto;
+  padding: 27px 0 23px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.back {
+  justify-self: start;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+
+  color: rgba(213, 223, 220, 0.56);
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.back:hover {
+  color: #f0eee7;
+  transform: translateX(-3px);
+}
+
+.back span {
+  font-size: 1.05rem;
+}
+
+.roomName {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.roomNumber {
+  color: var(--amber);
+  opacity: 0.85;
+
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.roomName p {
+  margin: 0 0 5px;
+
+  color: #859294;
+  font-size: 0.51rem;
+  letter-spacing: 0.23em;
+}
+
+.roomName h1 {
+  margin: 0;
+
+  color: #e9e9e2;
+  font-family: var(--font-editorial);
+  font-size: 1.42rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* =========================================
+   RAIN SOUND CONTROL
+========================================= */
+
+.soundButton {
+  justify-self: end;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 15px;
+
+  border: 1px solid rgba(182, 201, 202, 0.19);
+  border-radius: 999px;
+
+  background: rgba(21, 29, 30, 0.48);
+  color: #a5b2b2;
+
+  font-family: var(--font-ui);
+  font-size: 0.61rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.soundButton:hover {
+  color: #f0eee7;
+  border-color: rgba(196, 154, 115, 0.5);
+  background: rgba(43, 50, 49, 0.75);
+  transform: translateY(-1px);
+}
+
+.soundActive {
+  color: #e2c5a5;
+  border-color: rgba(196, 154, 115, 0.43);
+  background: rgba(117, 85, 60, 0.15);
+  box-shadow: 0 0 24px rgba(196, 154, 115, 0.055);
+}
+
+.soundIcon {
+  color: var(--amber);
+  font-size: 0.82rem;
+}
+
+/* =========================================
+   WRITING SPACE
+========================================= */
+
+.writingRoom {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(1160px, calc(100% - 100px));
+  height: calc(100svh - 145px);
+  min-height: 540px;
+
+  margin: 26px auto 0;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(30, 39, 40, 0.84),
+      rgba(20, 25, 26, 0.88) 60%,
+      rgba(25, 29, 29, 0.85)
+    );
+
+  border: 1px solid rgba(187, 204, 202, 0.15);
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.28),
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  animation: roomReveal 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.writingRoom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 154, 115, 0.38),
+    rgba(186, 207, 207, 0.2),
+    transparent
+  );
+}
+
+@keyframes roomReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   WRITING HEADER
+========================================= */
+
+.writingHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 24px 38px 21px;
+
+  border-bottom: 1px solid rgba(187, 204, 202, 0.1);
+}
+
+.privateLabel {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #8f9b9a;
+  font-size: 0.54rem;
+  letter-spacing: 0.21em;
+}
+
+.prompt {
+  margin: 0;
+
+  color: #b0b9b5;
+  font-family: var(--font-editorial);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.savedLabel {
+  flex-shrink: 0;
+  padding-top: 3px;
+
+  color: #8fae9e;
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   ENTRY TITLE
+========================================= */
+
+.titleArea {
+  position: relative;
+  padding: 34px 42px 12px;
+}
+
+.titleArea input {
+  display: block;
+  width: 100%;
+  padding: 0;
+
+  border: 0;
+  outline: none;
+  background: transparent;
+
+  color: #efeee7;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(2.4rem, 5vw, 4.3rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+
+  transition: color 0.3s ease;
+}
+
+.titleArea input:focus {
+  color: #fffdf5;
+}
+
+.titleArea input::placeholder {
+  color: rgba(199, 209, 203, 0.28);
+  transition: color 0.3s ease;
+}
+
+.titleArea input:focus::placeholder {
+  color: rgba(199, 209, 203, 0.16);
+}
+
+/* =========================================
+   TIPTAP EDITOR
+========================================= */
+
+.editor {
+  flex: 1;
+  min-height: 0;
+
+  padding: 8px 42px 24px;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(181, 200, 198, 0.2) transparent;
+}
+
+.editor::-webkit-scrollbar {
+  width: 5px;
+}
+
+.editor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(181, 200, 198, 0.2);
+}
+
+.editor::-webkit-scrollbar-thumb:hover {
+  background: rgba(196, 154, 115, 0.48);
+}
+
+.editor :global(.tiptapWrapper) {
+  width: 100%;
+}
+
+.editor :global(.tiptapToolbar) {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+
+  background: rgba(24, 32, 33, 0.96);
+
+  border-top: 1px solid rgba(187, 204, 202, 0.06);
+  border-bottom: 1px solid rgba(187, 204, 202, 0.1);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Keep toolbar controls visually consistent */
+
+.editor :global(.tiptapToolbar button) {
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.editor :global(.tiptapToolbar button:hover) {
+  color: #e2c5a5;
+  background: rgba(196, 154, 115, 0.09);
+}
+
+.editor :global(.ProseMirror) {
+  min-height: 100%;
+  padding: 25px 0 100px;
+  outline: none;
+
+  color: rgba(225, 230, 223, 0.86);
+
+  font-family: var(--font-editorial);
+  font-size: clamp(1.13rem, 1.4vw, 1.34rem);
+  font-weight: 400;
+  line-height: 2.05;
+
+  caret-color: #d4ad87;
+}
+
+.editor :global(.ProseMirror p) {
+  margin: 0 0 1.25em;
+}
+
+.editor :global(.ProseMirror p.is-editor-empty:first-child::before) {
+  color: rgba(184, 197, 191, 0.32);
+  content: "Let the words arrive...";
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Editorial headings */
+
+.editor :global(.ProseMirror h1),
+.editor :global(.ProseMirror h2) {
+  color: #ecece4;
+
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.editor :global(.ProseMirror h1) {
+  font-size: 2.15rem;
+}
+
+.editor :global(.ProseMirror h2) {
+  font-size: 1.65rem;
+}
+
+.editor :global(.ProseMirror strong) {
+  color: #f0e8da;
+  font-weight: 600;
+}
+
+.editor :global(.ProseMirror em) {
+  color: #c8d1cc;
+}
+
+.editor :global(.ProseMirror a) {
+  color: #d5b08c;
+  text-decoration: underline;
+  text-decoration-color: rgba(213, 176, 140, 0.5);
+  text-underline-offset: 4px;
+}
+
+.editor :global(.ProseMirror blockquote) {
+  margin: 1.8rem 0;
+  padding: 0.3rem 0 0.3rem 1.35rem;
+
+  border-left: 1px solid rgba(196, 154, 115, 0.65);
+
+  color: rgba(198, 207, 199, 0.7);
+  font-style: italic;
+}
+
+.editor :global(.ProseMirror ul),
+.editor :global(.ProseMirror ol) {
+  padding-left: 1.5rem;
+}
+
+.editor :global(.ProseMirror li::marker) {
+  color: var(--amber);
+}
+
+.editor :global(.ProseMirror hr) {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.writingFooter {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 15px 38px;
+
+  border-top: 1px solid rgba(187, 204, 202, 0.1);
+
+  background: rgba(10, 14, 15, 0.12);
+
+  color: #879391;
+  font-size: 0.54rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.writingFooter span:first-child {
+  transition: color 0.3s ease;
+}
+
+.writingFooter span:last-child {
+  color: #788581;
+}
+
+/* =========================================
+   BOTTOM ATMOSPHERIC SHADOW
+========================================= */
+
+.bottomShadow {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(0, 0, 0, 0.18)
+  );
+}
+
+/* =========================================
+   NOT FOUND
+========================================= */
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  min-height: 100svh;
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      #263234,
+      #111516 68%
+    );
+
+  color: #e8e8e1;
+  text-align: center;
+}
+
+.notFound > span {
+  color: #b8a087;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+
+.notFound h1 {
+  margin: 0;
+
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+}
+
+.notFound a {
+  color: #c5d0ca;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.notFound a:hover {
+  color: var(--amber);
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .header {
+    width: calc(100% - 48px);
+  }
+
+  .writingRoom {
+    width: calc(100% - 48px);
+    height: calc(100svh - 140px);
+    margin-top: 20px;
+  }
+
+  .writingHeader {
+    padding: 21px 25px 18px;
+  }
+
+  .titleArea {
+    padding: 29px 28px 12px;
+  }
+
+  .editor {
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+
+  .writingFooter {
+    padding-right: 25px;
+    padding-left: 25px;
+  }
+
+  .rainGlass {
+    right: 0;
+    width: 48%;
+    opacity: 0.28;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .room {
+    padding-bottom: 16px;
+  }
+
+  .header {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+
+    width: calc(100% - 28px);
+    padding: 19px 0 16px;
+  }
+
+  .back {
+    gap: 4px;
+    font-size: 0;
+  }
+
+  .back span {
+    font-size: 1.15rem;
+  }
+
+  .roomName {
+    justify-self: center;
+    gap: 8px;
+  }
+
+  .roomNumber {
+    display: none;
+  }
+
+  .roomName h1 {
+    font-size: 1.06rem;
+  }
+
+  .roomName p {
+    font-size: 0.43rem;
+    letter-spacing: 0.12em;
+  }
+
+  .soundButton {
+    gap: 0;
+    padding: 9px 10px;
+    font-size: 0;
+  }
+
+  .soundIcon {
+    font-size: 0.9rem;
+  }
+
+  .writingRoom {
+    width: calc(100% - 24px);
+    height: calc(100svh - 112px);
+    min-height: 430px;
+    margin-top: 12px;
+  }
+
+  .writingHeader {
+    padding: 17px 18px 15px;
+    gap: 10px;
+  }
+
+  .privateLabel {
+    margin-bottom: 8px;
+    font-size: 0.48rem;
+    letter-spacing: 0.16em;
+  }
+
+  .prompt {
+    max-width: 235px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .savedLabel {
+    max-width: 75px;
+    font-size: 0.45rem;
+    line-height: 1.6;
+    text-align: right;
+  }
+
+  .titleArea {
+    padding: 27px 20px 12px;
+  }
+
+  .titleArea input {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .editor {
+    padding: 6px 20px 20px;
+  }
+
+  .editor :global(.ProseMirror) {
+    font-size: 1.08rem;
+    line-height: 1.9;
+  }
+
+  .editor :global(.ProseMirror h1) {
+    font-size: 1.8rem;
+  }
+
+  .editor :global(.ProseMirror h2) {
+    font-size: 1.4rem;
+  }
+
+  .writingFooter {
+    padding: 12px 18px;
+    font-size: 0.47rem;
+    letter-spacing: 0.075em;
+  }
+
+  .writingFooter span:last-child {
+    display: none;
+  }
+
+  .rainGlass {
+    width: 72%;
+    opacity: 0.22;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ambientFar,
+  .ambientMid,
+  .ambientNear,
+  .rainGlass,
+  .grain {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+.back:focus-visible,
+.soundButton:focus-visible,
+.notFound a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+/* Prevent background layers from interfering with controls */
+
+.background,
+.bottomShadow {
+  pointer-events: none;
+}
