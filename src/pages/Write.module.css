@@ -1178,3 +1178,63 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+
+/* RAIN ROOM + WRITING PAGE — Tiptap toolbar visibility fix */
+
+.tiptapToolbar {
+  background: #e9dcc2 !important;
+  border: 1px solid #b6a184 !important;
+  color: #35271d !important;
+}
+
+.tiptapToolbar button {
+  color: #35271d !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  opacity: 1 !important;
+}
+
+/* Force SVG icons and their shapes to use dark ink */
+.tiptapToolbar button svg {
+  color: #35271d !important;
+  stroke: #35271d !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+.tiptapToolbar button svg path,
+.tiptapToolbar button svg line,
+.tiptapToolbar button svg polyline,
+.tiptapToolbar button svg rect,
+.tiptapToolbar button svg circle,
+.tiptapToolbar button svg polygon {
+  stroke: #35271d !important;
+}
+
+.tiptapToolbar button:hover {
+  color: #21170f !important;
+  background-color: #d7c5a7 !important;
+}
+
+.tiptapToolbar button:hover svg {
+  stroke: #21170f !important;
+}
+
+.tiptapToolbar button.active,
+.tiptapToolbar button.is-active {
+  color: #21170f !important;
+  background-color: #d3bea0 !important;
+  border-color: #b6a184 !important;
+}
+
+.tiptapToolbar button.active svg,
+.tiptapToolbar button.is-active svg {
+  stroke: #21170f !important;
+}
+
+.tiptapToolbar button:disabled {
+  color: #9d8a73 !important;
+  opacity: 0.65 !important;
+}

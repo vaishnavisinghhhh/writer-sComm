@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "./Write.module.css";
@@ -11,7 +12,9 @@ export default function Write() {
   const [saved, setSaved] = useState(true);
   const [showPublish, setShowPublish] = useState(false);
   const [published, setPublished] = useState(false);
+  const [publishing, setPublishing] = useState(false);
 
+  // Load saved draft
   useEffect(() => {
     const savedDraft = localStorage.getItem("writersCommDraft");
 
@@ -27,6 +30,7 @@ export default function Write() {
     }
   }, []);
 
+  // Automatically save draft
   useEffect(() => {
     if (!title && !content) {
       setSaved(true);
@@ -51,6 +55,7 @@ export default function Write() {
     return () => clearTimeout(timer);
   }, [title, content]);
 
+  // Calculate word count
   const wordCount = useMemo(() => {
     if (!content.trim()) return 0;
 
@@ -59,18 +64,20 @@ export default function Write() {
     if (!plainText) return 0;
 
     return plainText.split(/\s+/).length;
-      }, [content]);
-      
-    const characterCount = useMemo(() => {
-      const plainText = content.replace(/<[^>]*>/g, "");
+  }, [content]);
 
-      return plainText.length;
-        }, [content]);
+  // Calculate character count
+  const characterCount = useMemo(() => {
+    const plainText = content.replace(/<[^>]*>/g, "");
+
+    return plainText.length;
+  }, [content]);
 
   const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
   const canPublish = title.trim() && content.trim();
 
+  // Clear draft
   const handleClear = () => {
     const confirmed = window.confirm(
       "Clear this piece? This cannot be undone."
@@ -84,33 +91,74 @@ export default function Write() {
     setSaved(true);
   };
 
-  const handlePublish = () => {
-    if (!canPublish) return;
+  // Publish story
+  const handlePublish = async () => {
+    if (!canPublish || publishing) return;
 
-    const existingStories = JSON.parse(
-      localStorage.getItem("writersCommStories") || "[]"
+    // Get currently logged-in user
+    const currentUserEmail = localStorage.getItem(
+      "writersCommCurrentUser"
     );
 
+    const users = JSON.parse(
+      localStorage.getItem("writersCommUsers") || "{}"
+    );
+
+    const currentUser = users[currentUserEmail];
+    const author = currentUser?.name?.trim();
+
+    // Make sure writer has a name
+    if (!author) {
+      alert(
+        "Your profile doesn't have a writer name. Please complete your profile before publishing."
+      );
+      return;
+    }
+
     const newStory = {
-      id: crypto.randomUUID(),
       title: title.trim(),
       content: content.trim(),
+      author,
       wordCount,
       readingTime,
       publishedAt: new Date().toISOString(),
     };
 
-    localStorage.setItem(
-      "writersCommStories",
-      JSON.stringify([newStory, ...existingStories])
-    );
+    try {
+      setPublishing(true);
 
-    localStorage.removeItem("writersCommDraft");
+      const response = await fetch(
+        "http://localhost:5000/api/stories",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(newStory),
+        }
+      );
 
-    setPublished(true);
-    setShowPublish(false);
+      if (!response.ok) {
+        throw new Error("Failed to publish story");
+      }
+
+      const publishedStory = await response.json();
+
+      console.log("Published story:", publishedStory);
+
+      localStorage.removeItem("writersCommDraft");
+
+      setShowPublish(false);
+      setPublished(true);
+    } catch (error) {
+      console.error("Publishing error:", error);
+      alert("Could not publish your story. Please try again.");
+    } finally {
+      setPublishing(false);
+    }
   };
 
+  // Publication success screen
   if (published) {
     return (
       <main className={styles.successPage}>
@@ -120,7 +168,9 @@ export default function Write() {
         <div className={styles.successContent}>
           <span className={styles.successNumber}>01</span>
 
-          <p className={styles.successLabel}>THE STORY IS OUT THERE</p>
+          <p className={styles.successLabel}>
+            THE STORY IS OUT THERE
+          </p>
 
           <h1>
             Your words
@@ -232,7 +282,7 @@ export default function Write() {
             <button
               type="button"
               className={styles.publishButton}
-              disabled={!canPublish}
+              disabled={!canPublish || publishing}
               onClick={() => setShowPublish(true)}
             >
               Publish
@@ -297,6 +347,7 @@ export default function Write() {
 
             <div className={styles.modalPreview}>
               <span>{title.trim() || "Untitled"}</span>
+
               <small>
                 {wordCount} words · {readingTime} min read
               </small>
@@ -307,6 +358,7 @@ export default function Write() {
                 type="button"
                 className={styles.cancelButton}
                 onClick={() => setShowPublish(false)}
+                disabled={publishing}
               >
                 Keep private
               </button>
@@ -315,9 +367,10 @@ export default function Write() {
                 type="button"
                 className={styles.confirmPublish}
                 onClick={handlePublish}
+                disabled={publishing}
               >
-                Publish story
-                <span>↗</span>
+                {publishing ? "Publishing..." : "Publish story"}
+                {!publishing && <span>↗</span>}
               </button>
             </div>
           </div>

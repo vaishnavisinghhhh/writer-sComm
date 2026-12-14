@@ -31,6 +31,7 @@ export default function TheUnsent() {
   const [recipient, setRecipient] = useState("");
   const [letterType, setLetterType] = useState(letterTypes[0]);
   const [isSealed, setIsSealed] = useState(false);
+  const [isFolding, setIsFolding] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Opening your letters");
 
@@ -82,6 +83,21 @@ export default function TheUnsent() {
 
     return () => clearTimeout(timer);
   }, [title, content, recipient, letterType, isSealed, loaded]);
+
+  function foldAndSeal() {
+    if (isFolding || isSealed) return;
+
+    setIsFolding(true);
+
+    setTimeout(() => {
+      setIsFolding(false);
+      setIsSealed(true);
+    }, 1500);
+  }
+
+  function unsealLetter() {
+    setIsSealed(false);
+  }
 
   return (
     <main className={styles.unsent}>
@@ -147,9 +163,7 @@ export default function TheUnsent() {
                 onClick={() => setLetterType(type)}
                 aria-pressed={letterType === type}
               >
-                <span className={styles.typeIndex}>
-                  0{index + 1}
-                </span>
+                <span className={styles.typeIndex}>0{index + 1}</span>
                 <span>{type}</span>
                 {letterType === type && (
                   <span className={styles.typeMark}>↗</span>
@@ -167,84 +181,113 @@ export default function TheUnsent() {
           </div>
         </aside>
 
-        <div className={styles.letter}>
-          <div className={styles.paperTop}>
-            <div className={styles.paperIdentity}>
-              <span className={styles.paperSymbol}>W.</span>
-              <div>
-                <span>PRIVATE CORRESPONDENCE</span>
-                <span>NEVER SENT · NEVER RUSHED</span>
+        <div
+          className={`${styles.letter} ${
+            isFolding ? styles.folding : ""
+          }`}
+        >
+          {isSealed ? (
+            <div className={styles.sealedView}>
+              <div className={styles.envelope}>
+                <div className={styles.envelopeBack} />
+                <div className={styles.envelopeFlap} />
+                <div className={styles.envelopeFront} />
+                <div className={styles.envelopeSeal}>✦</div>
               </div>
+
+              <span className={styles.sealedLabel}>PRIVATE CORRESPONDENCE</span>
+              <h2>Your letter has been sealed.</h2>
+              <p>
+                Some words are safer when they remain folded.
+              </p>
+
+              <button
+                type="button"
+                className={styles.unsealButton}
+                onClick={unsealLetter}
+              >
+                Open your letter
+              </button>
             </div>
+          ) : (
+            <>
+              <div className={styles.paperTop}>
+                <div className={styles.paperIdentity}>
+                  <span className={styles.paperSymbol}>W.</span>
+                  <div>
+                    <span>PRIVATE CORRESPONDENCE</span>
+                    <span>NEVER SENT · NEVER RUSHED</span>
+                  </div>
+                </div>
 
-            <span className={styles.paperDate}>
-              {new Date().toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              })}
-            </span>
-          </div>
+                <span className={styles.paperDate}>
+                  {new Date().toLocaleDateString("en-GB", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </span>
+              </div>
 
-          <div className={styles.letterFields}>
-            <label className={styles.recipientField}>
-              <span>DEAR</span>
-              <input
-                value={recipient}
-                onChange={(event) => setRecipient(event.target.value)}
-                placeholder="Whoever needs to hear this..."
-                aria-label="Letter recipient"
-              />
-            </label>
+              <div className={styles.letterFields}>
+                <label className={styles.recipientField}>
+                  <span>DEAR</span>
+                  <input
+                    value={recipient}
+                    onChange={(event) => setRecipient(event.target.value)}
+                    placeholder="Whoever needs to hear this..."
+                    aria-label="Letter recipient"
+                  />
+                </label>
 
-            <label className={styles.subjectField}>
-              <span>SUBJECT</span>
-              <input
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-                placeholder="A few words to begin with..."
-                aria-label="Letter subject"
-              />
-            </label>
-          </div>
+                <label className={styles.subjectField}>
+                  <span>SUBJECT</span>
+                  <input
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                    placeholder="A few words to begin with..."
+                    aria-label="Letter subject"
+                  />
+                </label>
+              </div>
 
-          <div className={styles.promptCard}>
-            <span>IF YOU NEED A BEGINNING</span>
-            <p>{prompts[letterType]}</p>
-          </div>
+              <div className={styles.promptCard}>
+                <span>IF YOU NEED A BEGINNING</span>
+                <p>{prompts[letterType]}</p>
+              </div>
 
-          <div className={styles.editor}>
-            <TiptapEditor
-              content={content}
-              onChange={setContent}
-            />
-          </div>
+              <div className={styles.editor}>
+                <TiptapEditor
+                  content={content}
+                  onChange={setContent}
+                />
+              </div>
 
-          <div className={styles.letterClosing}>
-            <span>With everything I never said,</span>
-            <span className={styles.closingMark}>—</span>
-          </div>
+              <div className={styles.letterClosing}>
+                <span>With everything I never said,</span>
+                <span className={styles.closingMark}>—</span>
+              </div>
 
-          <div className={styles.paperBottom}>
-            <span className={styles.saveStatus}>
-              <span className={styles.statusDot} />
-              {loaded ? saveStatus : "Opening your letters"}
-            </span>
+              <div className={styles.paperBottom}>
+                <span className={styles.saveStatus}>
+                  <span className={styles.statusDot} />
+                  {loaded ? saveStatus : "Opening your letters"}
+                </span>
 
-            <button
-              type="button"
-              className={`${styles.sealButton} ${
-                isSealed ? styles.sealed : ""
-              }`}
-              onClick={() => setIsSealed((previous) => !previous)}
-              aria-pressed={isSealed}
-            >
-              <span className={styles.sealIcon}>
-                {isSealed ? "✦" : "◈"}
-              </span>
-              {isSealed ? "Unseal letter" : "Fold & seal"}
-            </button>
-          </div>
+                <button
+                  type="button"
+                  className={styles.sealButton}
+                  onClick={foldAndSeal}
+                  disabled={isFolding}
+                >
+                  <span className={styles.sealIcon}>
+                    {isFolding ? "✧" : "◈"}
+                  </span>
+                  {isFolding ? "Folding..." : "Fold & seal"}
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </section>
 

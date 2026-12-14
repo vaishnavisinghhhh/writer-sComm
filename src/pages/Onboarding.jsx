@@ -30,6 +30,7 @@ const questions = [
       "coffee",
       "pistachio",
       "cookie dough",
+      "coconut",
       "something else",
     ],
   },
@@ -73,6 +74,7 @@ const questions = [
       "golden hour",
       "midnight",
       "somewhere between 2–4 AM",
+      "sunset",
     ],
   },
   {

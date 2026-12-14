@@ -1,0 +1,258 @@
+
+.storiesPage {
+  min-height: 100svh;
+  width: 100%;
+  background: #11100f;
+  color: #eee8df;
+  font-family: "Josefin Sans", sans-serif;
+}
+
+/* Navigation */
+
+.navbar {
+  width: min(1100px, calc(100% - 5rem));
+  margin: 0 auto;
+  padding: 1.7rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.12);
+}
+
+.brand {
+  color: #eee8df;
+  text-decoration: none;
+  font-family: "Pencerio", "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+}
+
+.brand span {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navLinks a {
+  color: rgba(238, 232, 223, 0.45);
+  text-decoration: none;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: color 0.2s ease;
+}
+
+.navLinks a:hover,
+.navLinks a.active {
+  color: #eee8df;
+}
+
+.writeLink {
+  color: #eee8df;
+  text-decoration: none;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.4);
+  padding-bottom: 4px;
+}
+
+/* Archive */
+
+.archive {
+  width: min(760px, calc(100% - 3rem));
+  margin: 5rem auto 0;
+  min-height: 65vh;
+}
+
+.archiveHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.15);
+}
+
+.archiveHeader h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.archiveHeader p {
+  margin: 0.5rem 0 0;
+  color: rgba(238, 232, 223, 0.45);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.archiveHeader > span {
+  padding-bottom: 5px;
+  color: rgba(238, 232, 223, 0.4);
+  font-size: 0.65rem;
+}
+
+/* Stories */
+
+.storyList {
+  display: flex;
+  flex-direction: column;
+}
+
+.storyCard {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.12);
+}
+
+.storyMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+  color: rgba(238, 232, 223, 0.43);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+.storyMeta span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.8rem;
+  color: rgba(238, 232, 223, 0.3);
+}
+
+.storyTitle {
+  display: inline-block;
+  color: #eee8df;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.storyTitle:hover {
+  color: #b99b7b;
+}
+
+.storyExcerpt {
+  max-width: 680px;
+  margin: 0.6rem 0 0;
+  color: rgba(238, 232, 223, 0.52);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* Empty and loading states */
+
+.message {
+  padding: 3rem 0;
+  color: rgba(238, 232, 223, 0.5);
+  font-size: 0.8rem;
+}
+
+.emptyState {
+  padding: 4rem 0;
+}
+
+.emptyState h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.emptyState p {
+  color: rgba(238, 232, 223, 0.45);
+  font-size: 0.8rem;
+}
+
+.emptyState a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: #eee8df;
+  font-size: 0.7rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(238, 232, 223, 0.4);
+  padding-bottom: 4px;
+}
+
+/* Footer */
+
+.footer {
+  width: min(1100px, calc(100% - 5rem));
+  margin: 4rem auto 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(238, 232, 223, 0.1);
+  display: flex;
+  justify-content: space-between;
+  color: rgba(238, 232, 223, 0.3);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .navbar {
+    width: calc(100% - 2.5rem);
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+  }
+
+  .navLinks {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .navLinks a {
+    font-size: 0.5rem;
+  }
+
+  .archive {
+    margin-top: 3.5rem;
+  }
+
+  .archiveHeader h1 {
+    font-size: 2.8rem;
+  }
+
+  .storyCard {
+    padding: 1.7rem 0;
+  }
+
+  .storyTitle {
+    font-size: 1.8rem;
+  }
+
+  .storyExcerpt {
+    font-size: 1.05rem;
+  }
+
+  .storyMeta {
+    gap: 0.55rem;
+    font-size: 0.55rem;
+  }
+
+  .storyMeta span:not(:last-child)::after {
+    margin-left: 0.55rem;
+  }
+
+  .footer {
+    width: calc(100% - 2.5rem);
+    gap: 1rem;
+    font-size: 0.48rem;
+  }
+}

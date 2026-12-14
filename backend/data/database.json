@@ -1,0 +1,49 @@
+{
+  "stories": [
+    {
+      "id": 1,
+      "title": "The Midnight Letter",
+      "content": "Some words are meant to be discovered in silence.",
+      "author": "Writer'sComm",
+      "publishedAt": "2026-12-09T15:19:12.243Z",
+      "readingTime": 1,
+      "wordCount": 9,
+      "likes": 0,
+      "comments": []
+    },
+    {
+      "id": 2,
+      "title": "A Quiet Afternoon",
+      "content": "Sometimes, doing nothing is enough.",
+      "author": "Writer'sComm",
+      "publishedAt": "2026-12-09T15:19:12.245Z",
+      "readingTime": 1,
+      "wordCount": 6,
+      "likes": 0,
+      "comments": []
+    },
+    {
+      "id": 1796829608181,
+      "title": "HI",
+      "content": "<p>NEW HERE</p>",
+      "author": "Vaishnavi Singh",
+      "wordCount": 2,
+      "readingTime": 1,
+      "publishedAt": "2026-12-09T15:20:08.116Z",
+      "likes": 1,
+      "comments": [
+        {
+          "id": 1796829620268,
+          "author": "Vaishnavi Singh",
+          "text": "HIHI",
+          "createdAt": "2026-12-09T15:20:20.268Z"
+        }
+      ]
+    }
+  ],
+  "subscriptions": {
+    "Vaishnavi Singh": [
+      "vaishnavi3348.beai25@chitkara.edu.in"
+    ]
+  }
+}
