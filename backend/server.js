@@ -81,6 +81,11 @@ function saveData() {
   );
 }
 
+// Health check
+app.get("/", (req, res) => {
+  res.json({ message: "Writer'sComm API is running!" });
+});
+
 // GET all stories
 app.get("/api/stories", (req, res) => {
   res.json(stories);
@@ -181,7 +186,6 @@ app.post("/api/stories/:id/comments", (req, res) => {
   };
 
   story.comments.push(newComment);
-
   saveData();
 
   res.status(201).json(newComment);
@@ -234,6 +238,9 @@ app.post("/api/authors/:author/subscribe", (req, res) => {
   });
 });
 
-app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
+// Render-compatible port
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Writer'sComm server running on port ${PORT}`);
 });
