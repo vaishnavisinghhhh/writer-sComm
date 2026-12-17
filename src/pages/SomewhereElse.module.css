@@ -474,6 +474,8 @@
 @media (max-width: 600px) {
   .header {
     padding: 23px 6%;
+    flex-wrap: wrap;
+    gap: 10px 16px;
   }
 
   .backLink,
@@ -489,7 +491,7 @@
 
   .title {
     margin-top: 30px;
-    font-size: clamp(60px, 16vw, 86px);
+    font-size: clamp(44px, 14vw, 86px);
   }
 
   .intro {

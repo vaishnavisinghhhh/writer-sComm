@@ -307,3 +307,60 @@
   font-size: 0.58rem;
   letter-spacing: 0.15em;
 }
+
+@media (max-width: 600px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 22px 20px;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .back {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .status {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .content {
+    width: calc(100% - 36px);
+    padding: 64px 0 56px;
+  }
+
+  .content h1 {
+    font-size: clamp(2.6rem, 12vw, 3.8rem);
+  }
+
+  .prompt {
+    padding: 20px;
+  }
+
+  .prompt p {
+    font-size: 1.25rem;
+  }
+
+  .writingArea {
+    margin-top: 36px;
+    padding: 20px 18px;
+  }
+
+  .editorLabel {
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    margin-bottom: 18px;
+  }
+
+  .footer {
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+}

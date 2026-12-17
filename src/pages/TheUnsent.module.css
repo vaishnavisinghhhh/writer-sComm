@@ -1002,8 +1002,23 @@
     gap: 12px;
   }
 
+  .sealedView {
+    min-height: 360px;
+  }
+
   .footer p {
     order: 3;
+  }
+}
+
+@media (max-width: 420px) {
+  .typeList {
+    grid-template-columns: 1fr;
+  }
+
+  .paperTop {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

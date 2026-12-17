@@ -6,6 +6,7 @@
   background: var(--bg-primary);
 }
 
+
 [data-reveal] {
   opacity: 0;
   will-change: transform, opacity, filter;
@@ -33,12 +34,14 @@
   transform: translate3d(40px, 0, 0);
 }
 
-[data-revealed="true"] {
+/* Matches the attribute updated by Landing.jsx */
+[data-reveal][data-hidden="false"] {
   opacity: 1;
   filter: blur(0);
   transform: translate3d(0, 0, 0) scale(1);
   will-change: auto;
 }
+
 
 .hero {
   min-height: 100vh;
@@ -220,7 +223,7 @@
 ======================================== */
 
 .headline {
-  font-family: var(--font-body);
+  font-family: var(--font-editorial);
   font-size: clamp(2.5rem, 3.4vw, 3.75rem);
   line-height: 1.12;
   color: var(--text-primary);
@@ -329,7 +332,7 @@
 
   text-decoration: none;
 
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -971,27 +974,6 @@
   will-change: transform;
 }
 
-@supports selector([data-reveal]) {
-  [data-reveal]:not([data-revealed]) {
-    animation:
-      revealFallback
-      0.01s
-      1.5s
-      forwards;
-  }
-}
-
-@keyframes revealFallback {
-  to {
-    opacity: 1;
-    filter: blur(0);
-
-    transform:
-      translate3d(0, 0, 0)
-      scale(1);
-  }
-}
-
 @media (max-width: 1100px) {
   .experienceGrid {
     grid-template-columns:
@@ -1089,6 +1071,349 @@
     opacity: 1;
     filter: none;
     transform: none;
+    will-change: auto;
+  }
+
+  .hero::before,
+  .hero::after {
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   LANDING PAGE RESPONSIVENESS
+========================================= */
+
+/* Smaller desktop and large tablets */
+@media (max-width: 1100px) {
+  .hero {
+    padding-left: 40px;
+    padding-right: 40px;
+    gap: 20px;
+  }
+
+  .heroContent {
+    flex: 1.2;
+    min-width: 0;
+  }
+
+  .heroVisual {
+    flex: 0.8;
+    min-width: 0;
+  }
+
+  .headline {
+    font-size: clamp(2.2rem, 4vw, 3.3rem);
+  }
+
+  .subhead {
+    max-width: 95%;
+  }
+
+  .paperStack {
+    width: clamp(210px, 26vw, 280px);
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .experienceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets and mobile */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    overflow: clip;
+  }
+
+  .hero {
+    min-height: auto;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 130px 24px 60px;
+    gap: 25px;
+  }
+
+  .heroContent {
+    width: 100%;
+    max-width: 620px;
+    flex: none;
+    padding-top: 0;
+  }
+
+  .headline {
+    font-family: var(--font-editorial);
+    font-size: clamp(2.2rem, 7vw, 3.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 100%;
+    margin-bottom: 20px;
+    transform-origin: center;
+  }
+
+  /* Allow the quote to wrap naturally on mobile */
+  .headline br {
+    display: none;
+  }
+
+  .subhead {
+    max-width: 500px;
+    margin: 0 auto 25px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .heroActions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .heroActions a {
+    min-width: 170px;
+    min-height: 48px;
+  }
+
+  .heroVisual {
+    width: 100%;
+    height: 270px;
+    flex: none;
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  .paperStack {
+    width: 190px;
+    height: 250px;
+  }
+
+  .glow {
+    width: 280px;
+    height: 280px;
+  }
+
+  .hero::before {
+    width: 28rem;
+    right: -65%;
+    top: 8%;
+  }
+
+  .hero::after {
+    width: 25rem;
+    right: -35%;
+    bottom: -10%;
+  }
+
+  .statement {
+    width: 100%;
+    padding: 80px 28px;
+  }
+
+  .statementText {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .statementSub {
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .experience {
+    padding: 65px 28px;
+  }
+
+  .experienceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .experienceCard {
+    padding: 22px 16px;
+  }
+
+  .experienceCard h3 {
+    font-size: 1.35rem;
+  }
+
+  .experienceCard p {
+    font-size: 0.88rem;
+  }
+
+  .sanctuaryPreview {
+    padding: 70px 24px;
+  }
+
+  .sanctuaryPanel {
+    width: 100%;
+    height: 380px;
+  }
+
+  .sanctuaryContent {
+    padding: 24px;
+    width: 100%;
+  }
+
+  .sanctuaryName {
+    font-size: clamp(2.7rem, 9vw, 4rem);
+  }
+
+  .sanctuaryQuote {
+    font-size: 1.05rem;
+  }
+
+  .persona {
+    width: 100%;
+    padding: 75px 28px;
+    gap: 30px;
+  }
+
+  .personaContent h2 {
+    font-size: clamp(2rem, 6vw, 2.8rem);
+  }
+
+  .personaContent p {
+    font-size: 0.95rem;
+  }
+
+  .personaAbstract {
+    width: 160px;
+    height: 160px;
+  }
+
+  .finalCta {
+    padding: 80px 24px;
+  }
+
+  .finalCta h2 {
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+  }
+
+  .finalCta p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Small mobile phones */
+@media (max-width: 480px) {
+  .hero {
+    padding: 115px 20px 45px;
+    gap: 15px;
+  }
+
+  .headline {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+    line-height: 1.13;
+  }
+
+  .subhead {
+    font-size: 0.88rem;
+  }
+
+  .heroVisual {
+    height: 230px;
+  }
+
+  .paperStack {
+    width: 165px;
+    height: 220px;
+  }
+
+  .statement {
+    padding: 65px 22px;
+  }
+
+  .statementText {
+    font-size: 2rem;
+  }
+
+  .experience {
+    padding: 55px 20px;
+  }
+
+  .experienceGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .experienceCard {
+    padding: 22px 18px;
+  }
+
+  .experienceCard p {
+    max-width: 340px;
+  }
+
+  .sanctuaryPreview {
+    padding: 55px 18px;
+  }
+
+  .sanctuaryPanel {
+    height: 340px;
+  }
+
+  .sanctuaryContent {
+    padding: 20px;
+  }
+
+  .sanctuaryName {
+    font-size: 2.8rem;
+  }
+
+  .sanctuaryQuote {
+    font-size: 1rem;
+  }
+
+  .persona {
+    padding: 60px 22px;
+  }
+
+  .personaAbstract {
+    width: 130px;
+    height: 130px;
+  }
+
+  .finalCta {
+    padding: 65px 20px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .headline {
+    font-size: 1.9rem;
+  }
+
+  .heroActions a {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .statementText {
+    font-size: 1.8rem;
+  }
+
+  .sanctuaryName {
+    font-size: 2.4rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
     will-change: auto;
   }
 

@@ -235,6 +235,13 @@
   letter-spacing: 0.15em;
 }
 
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
 @media (max-width: 600px) {
   .page {
     padding: 45px 20px 24px;
@@ -245,6 +252,11 @@
     margin-bottom: 50px;
   }
 
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
   .cardScene {
     height: 210px;
   }
@@ -253,8 +265,14 @@
     padding: 22px;
   }
 
+  .cardInfo h2 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
   .footer {
     margin-top: 65px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     font-size: 0.5rem;
   }
 }

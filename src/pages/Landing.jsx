@@ -472,7 +472,7 @@ export default function Landing() {
           </p>
 
           <Button
-            to="/signup"
+            to="/login"
             variant="primary"
           >
             Begin Writing

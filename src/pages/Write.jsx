@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styles from "./Write.module.css";
 import TiptapEditor from "../features/writing/TiptapEditor";
+import API_URL from "../api";
 
 export default function Write() {
   const navigate = useNavigate();
@@ -127,16 +128,13 @@ export default function Write() {
     try {
       setPublishing(true);
 
-      const response = await fetch(
-        "http://localhost:5000/api/stories",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(newStory),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/stories`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify(newStory),
+});
 
       if (!response.ok) {
         throw new Error("Failed to publish story");

@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   background:
     radial-gradient(
       circle at 75% 10%,
@@ -552,12 +552,103 @@
     position: relative;
     right: auto;
     bottom: auto;
-    margin-top: 4rem;
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-start;
+    margin-top: 3rem;
   }
 
   .manifesto {
     padding-left: 6vw;
     padding-right: 6vw;
+  }
+
+  .manifestoText {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 1.5rem 6vw;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 8.5rem 6vw 4.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 15vw, 5.5rem);
+  }
+
+  .heroBottom {
+    margin-top: 4rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .section {
+    min-height: auto;
+    padding: 5.5rem 6vw;
+    gap: 3rem;
+  }
+
+  .sectionContent h2 {
+    margin: 1.5rem 0 2rem;
+    font-size: clamp(2.6rem, 12vw, 4.5rem);
+  }
+
+  .words span {
+    font-size: 1.5rem;
+  }
+
+  .feature {
+    grid-template-columns: 36px 1fr;
+    gap: 1rem;
+    padding: 1.6rem 0;
+  }
+
+  .manifesto {
+    min-height: auto;
+    padding: 5.5rem 6vw 7rem;
+  }
+
+  .manifesto h2 {
+    margin: 1.5rem 0 3rem;
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
+  }
+
+  .manifestoText p {
+    font-size: 1.2rem;
+  }
+
+  .finalLine {
+    margin-top: 4.5rem;
+  }
+
+  .finalLine span {
+    font-size: clamp(2.8rem, 13vw, 4.5rem);
+  }
+
+  .enter {
+    margin-top: 4.5rem;
+  }
+
+  .enter a {
+    font-size: 1.8rem;
+  }
+
+  .footer {
+    left: 6vw;
+    right: 6vw;
+    bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
   }
 }
 

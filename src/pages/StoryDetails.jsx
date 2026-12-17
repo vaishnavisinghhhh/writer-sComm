@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import styles from "./StoryDetails.module.css";
+import API_URL from "../api";
 
 function getPlainText(content = "") {
   return content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
@@ -72,9 +73,7 @@ export default function StoryDetails() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `http://localhost:5000/api/stories/${id}`
-        );
+        const response = await fetch(`${API_URL}/api/stories/${id}`);
 
         if (!response.ok) {
           throw new Error("Story not found.");
@@ -111,7 +110,7 @@ export default function StoryDetails() {
         const author = encodeURIComponent(story.author);
 
         const response = await fetch(
-          `http://localhost:5000/api/authors/${author}/subscribe?email=${encodeURIComponent(email)}`
+          `${API_URL}/api/authors/${author}/subscribe?email=${encodeURIComponent(email)}`
         );
 
         if (!response.ok) return;
@@ -134,10 +133,9 @@ export default function StoryDetails() {
     try {
       setLiking(true);
 
-      const response = await fetch(
-        `http://localhost:5000/api/stories/${id}/like`,
-        { method: "POST" }
-      );
+      const response = await fetch(`${API_URL}/api/stories/${id}/like`, {
+        method: "POST",
+      });
 
       if (!response.ok) {
         throw new Error("Could not like this story.");
@@ -168,19 +166,16 @@ export default function StoryDetails() {
       setPostingComment(true);
       setCommentError("");
 
-      const response = await fetch(
-        `http://localhost:5000/api/stories/${id}/comments`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            author: getCurrentUserName(),
-            text: trimmedComment,
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/stories/${id}/comments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          author: getCurrentUserName(),
+          text: trimmedComment,
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Could not post your comment.");
@@ -213,7 +208,7 @@ export default function StoryDetails() {
       setSubscribing(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/authors/${encodeURIComponent(story.author)}/subscribe`,
+        `${API_URL}/api/authors/${encodeURIComponent(story.author)}/subscribe`,
         {
           method: "POST",
           headers: {

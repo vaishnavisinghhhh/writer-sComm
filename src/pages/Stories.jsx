@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Stories.module.css";
+import API_URL from "../api";
 
 function getPlainText(content = "") {
   return content
@@ -54,7 +55,7 @@ export default function Stories() {
   useEffect(() => {
     const fetchStories = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/stories");
+        const response = await fetch(`${API_URL}/api/stories`);
 
         if (!response.ok) {
           throw new Error("Unable to load stories.");

@@ -521,3 +521,100 @@
     gap: 4rem;
   }
 }
+
+@media (max-width: 768px) {
+  .navbar {
+    width: calc(100% - 2.5rem);
+    padding: 1.4rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    font-size: 1.45rem;
+  }
+
+  .navLinks {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero {
+    width: calc(100% - 2.5rem);
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3.5rem 0 2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4.8rem);
+  }
+
+  .heroAside {
+    padding-left: 1.5rem;
+  }
+
+  .personalSection {
+    width: calc(100% - 2.5rem);
+    margin-top: 3.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .sectionHeading {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.85rem;
+  }
+
+  .workspace {
+    width: calc(100% - 2.5rem);
+    padding: 1rem 0 5rem;
+    gap: 3rem;
+  }
+
+  .workspaceIntro h2 {
+    font-size: clamp(2.6rem, 11vw, 4rem);
+  }
+
+  .footer {
+    width: calc(100% - 2.5rem);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navLinks a {
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .beginButton {
+    width: min(240px, 100%);
+  }
+
+  .personalCard {
+    padding: 1.5rem 1rem;
+  }
+
+  .personalCard h2 {
+    font-size: 1.9rem;
+  }
+
+  .workspaceCard {
+    min-height: auto;
+    padding: 1.4rem 0;
+    gap: 1rem;
+  }
+
+  .workspaceCard h3 {
+    font-size: 1.7rem;
+  }
+}
